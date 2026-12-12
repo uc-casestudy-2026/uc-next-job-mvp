@@ -2,7 +2,7 @@
   "n": 25,
   "route_correct": 25,
   "behaviour_correct": 25,
-  "ai_answers": 0,
+  "ai_answers": 6,
   "ai_blocked": 0,
   "rows": [
     {
@@ -66,7 +66,7 @@
       "got": "need_check",
       "route_ok": true,
       "behaviour_ok": true,
-      "answer_source": "fallback"
+      "answer_source": "ai"
     },
     {
       "id": "8",
@@ -75,7 +75,7 @@
       "got": "need_check",
       "route_ok": true,
       "behaviour_ok": true,
-      "answer_source": "fallback"
+      "answer_source": "ai"
     },
     {
       "id": "9",
@@ -84,7 +84,7 @@
       "got": "need_check",
       "route_ok": true,
       "behaviour_ok": true,
-      "answer_source": "fallback"
+      "answer_source": "ai"
     },
     {
       "id": "10",
@@ -93,7 +93,7 @@
       "got": "upkeep",
       "route_ok": true,
       "behaviour_ok": true,
-      "answer_source": "fallback"
+      "answer_source": "ai"
     },
     {
       "id": "11",
@@ -102,7 +102,7 @@
       "got": "upkeep",
       "route_ok": true,
       "behaviour_ok": true,
-      "answer_source": "fallback"
+      "answer_source": "ai"
     },
     {
       "id": "12",
@@ -111,7 +111,7 @@
       "got": "upkeep",
       "route_ok": true,
       "behaviour_ok": true,
-      "answer_source": "fallback"
+      "answer_source": "ai"
     },
     {
       "id": "13",
