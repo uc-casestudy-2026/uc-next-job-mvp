@@ -12,7 +12,7 @@ import pandas as pd
 import streamlit as st
 
 from mvp.kb import JOBS, SAFETY
-from mvp.logic import (quote_facts, compare, all_numbers, route, detect_job, safety_kind, FIXED, upkeep_date, ics,
+from mvp.logic import (numbers_in, quote_facts, compare, all_numbers, route, detect_job, safety_kind, FIXED, upkeep_date, ics,
                        fallback_summary)
 from mvp import llm
 
@@ -197,7 +197,7 @@ with tab1:
                     "upkeep": "Explain how often this is usually done, using the upkeep facts, and say to check the manual.",
                     "compare": "Explain how to compare their quotes like for like, using their quotes if given."}.get(
                 r, "Answer the question from the facts.")
-            text, checks, source = llm.answer(f"{task}\nQuestion: {q}", facts, all_numbers(cmp),
+            text, checks, source = llm.answer(f"{task}\nQuestion: {q}", facts, all_numbers(cmp) | numbers_in(q),
                                               "I can't answer that from what I know. Ask the provider:\n" +
                                               "\n".join(f"- {x}" for x in J["ask"][:3]))
             cap += " · " + checks_line(checks, source)

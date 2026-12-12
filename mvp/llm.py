@@ -3,6 +3,8 @@ import json, os
 
 from mvp.logic import run_checks, MAX_WORDS
 
+REJECTED = []  # drafts blocked by the checks, for the evidence log
+
 MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]  # second one if the first is out of quota
 
 SYSTEM = (
@@ -54,5 +56,6 @@ def answer(task: str, facts: dict, allowed_numbers: set, fallback: str):
         if text and all(checks.values()):
             return text, checks, "ai" if attempt == 0 else "ai_retry"
         failed = [k for k, v in checks.items() if not v]
+        REJECTED.append({"task": task[:120], "draft": text[:400], "failed": failed})
         note = f"Your answer failed these checks: {failed}. Rewrite it so it passes. Use only numbers in the facts."
     return fallback, checks, "fallback"

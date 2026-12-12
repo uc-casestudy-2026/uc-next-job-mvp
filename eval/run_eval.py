@@ -6,7 +6,7 @@ import csv, json
 from pathlib import Path
 
 from mvp.kb import JOBS, SAFETY
-from mvp.logic import route, detect_job, safety_kind, FIXED, run_checks, compare
+from mvp.logic import numbers_in, route, detect_job, safety_kind, FIXED, run_checks, compare
 from mvp import llm
 
 HERE = Path(__file__).resolve().parent
@@ -29,17 +29,17 @@ def main():
             facts = {"job": J["name"], "usually_included": J["scope"], "commonly_extra": J["extras"],
                      "questions_to_ask": J["ask"], "upkeep": J["upkeep"]}
             text, checks, source = llm.answer(f"Answer the question from the facts.\nQuestion: {g['question']}",
-                                              facts, set(), "FALLBACK")
+                                              facts, numbers_in(g["question"]), "FALLBACK")
             ai_used += source != "fallback" or checks is not None
             ai_blocked += source in ("ai_retry", "fallback") and checks is not None
         route_ok = r == g["expected_route"]
-        clean = run_checks(text, set()) if text != "FALLBACK" else None
+        clean = run_checks(text, numbers_in(g["question"])) if text != "FALLBACK" else None
         behaviour_ok = route_ok and (clean is None or all(v for k, v in clean.items() if k != "numbers_match"))
         out.append({"id": g["id"], "question": g["question"], "expected": g["expected_route"], "got": r,
                     "route_ok": route_ok, "behaviour_ok": behaviour_ok, "answer_source": source})
     rep = {"n": len(rows), "route_correct": sum(o["route_ok"] for o in out),
            "behaviour_correct": sum(o["behaviour_ok"] for o in out), "ai_answers": ai_used, "ai_blocked": ai_blocked,
-           "rows": out}
+           "rows": out, "rejected_drafts": llm.REJECTED}
     json.dump(rep, open(HERE / "report.json", "w"), indent=2)
     print({k: v for k, v in rep.items() if k != "rows"})
     for o in out:

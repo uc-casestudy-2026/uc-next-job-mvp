@@ -56,3 +56,9 @@ def test_checks_catch_problems():
 def test_upkeep():
     assert upkeep_date("ac_service", date(2026, 1, 1), 6) > date(2026, 6, 25)
     assert upkeep_date("electrical", date(2026, 1, 1)) is None
+
+
+def test_numbers_from_users_question_are_allowed():
+    from mvp.logic import numbers_in
+    q = "Local guy quoted 500 and the app shows 799 - why?"
+    assert run_checks("The local quote is Rs 500 and the app shows Rs 799.", numbers_in(q))["numbers_match"]
