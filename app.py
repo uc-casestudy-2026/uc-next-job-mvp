@@ -38,7 +38,7 @@ def log(event, **kw):
 def checks_line(checks, source):
     if checks is None:
         return {"no_key": "Written answer from code: no AI key is set for this app.",
-                "ai_error": "Written answer from code: the AI service didn't answer just now (free quota or network).",
+                "ai_error": "Written answer from code: the AI service didn't answer just now (" + llm.LAST_ERROR[0][:90] + ").",
                 }.get(source, "Written answer from code (AI not used).")
     n = sum(checks.values())
     tail = " · AI failed twice, written answer shown" if source == "fallback" else (" · passed on retry" if source == "ai_retry" else "")
