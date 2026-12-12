@@ -37,7 +37,9 @@ def log(event, **kw):
 
 def checks_line(checks, source):
     if checks is None:
-        return "Written answer from code (AI not used)." if source == "fallback" else ""
+        return {"no_key": "Written answer from code: no AI key is set for this app.",
+                "ai_error": "Written answer from code: the AI service didn't answer just now (free quota or network).",
+                }.get(source, "Written answer from code (AI not used).")
     n = sum(checks.values())
     tail = " · AI failed twice, written answer shown" if source == "fallback" else (" · passed on retry" if source == "ai_retry" else "")
     return f"Quality checks: {n} of 6 passed{tail}"

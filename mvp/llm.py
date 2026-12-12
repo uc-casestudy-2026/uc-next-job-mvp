@@ -3,7 +3,8 @@ import json, os
 
 from mvp.logic import run_checks, MAX_WORDS
 
-REJECTED = []  # drafts blocked by the checks, for the evidence log
+REJECTED = []
+LAST_ERROR = [""]  # drafts blocked by the checks, for the evidence log
 
 MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]  # second one if the first is out of quota
 
@@ -44,14 +45,15 @@ def _ask(prompt: str, note: str = None):
 def answer(task: str, facts: dict, allowed_numbers: set, fallback: str):
     """Returns (text, checks, source) where source is 'ai', 'ai_retry' or 'fallback'."""
     if not _key():
-        return fallback, None, "fallback"
+        return fallback, None, "no_key"
     prompt = f"Task: {task}\nFacts (JSON):\n{json.dumps(facts, ensure_ascii=False, default=str)}"
     note = None
     for attempt in range(2):
         try:
             text = _ask(prompt, note)
-        except Exception:
-            return fallback, None, "fallback"
+        except Exception as e:
+            LAST_ERROR[0] = f"{type(e).__name__}: {str(e)[:160]}"
+            return fallback, None, "ai_error"
         checks = run_checks(text, allowed_numbers)
         if text and all(checks.values()):
             return text, checks, "ai" if attempt == 0 else "ai_retry"

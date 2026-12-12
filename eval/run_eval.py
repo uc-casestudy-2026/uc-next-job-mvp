@@ -30,7 +30,7 @@ def main():
                      "questions_to_ask": J["ask"], "upkeep": J["upkeep"]}
             text, checks, source = llm.answer(f"Answer the question from the facts.\nQuestion: {g['question']}",
                                               facts, numbers_in(g["question"]), "FALLBACK")
-            ai_used += source != "fallback" or checks is not None
+            ai_used += checks is not None
             ai_blocked += source in ("ai_retry", "fallback") and checks is not None
         route_ok = r == g["expected_route"]
         clean = run_checks(text, numbers_in(g["question"])) if text != "FALLBACK" else None
