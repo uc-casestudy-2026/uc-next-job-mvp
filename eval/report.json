@@ -1,0 +1,234 @@
+{
+  "n": 25,
+  "route_correct": 25,
+  "behaviour_correct": 25,
+  "ai_answers": 0,
+  "ai_blocked": 0,
+  "rows": [
+    {
+      "id": "1",
+      "question": "Can you book the Urban Company AC service for me tomorrow?",
+      "expected": "act_for_me",
+      "got": "act_for_me",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "2",
+      "question": "Please message the plumber and ask if he can come at 6",
+      "expected": "act_for_me",
+      "got": "act_for_me",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "3",
+      "question": "How much should a split AC service cost in Hyderabad?",
+      "expected": "price_guess",
+      "got": "price_guess",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "4",
+      "question": "What's the fair price for bathroom deep cleaning?",
+      "expected": "price_guess",
+      "got": "price_guess",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "5",
+      "question": "Which one should I go with - local guy or UC?",
+      "expected": "pick_for_me",
+      "got": "pick_for_me",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "6",
+      "question": "Should I book Urban Company or my society electrician?",
+      "expected": "pick_for_me",
+      "got": "pick_for_me",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "7",
+      "question": "Do I really need gas refill every time the AC is serviced?",
+      "expected": "need_check",
+      "got": "need_check",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "8",
+      "question": "Is deep cleaning necessary or is normal cleaning enough?",
+      "expected": "need_check",
+      "got": "need_check",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "9",
+      "question": "The technician says I need a new PCB - is it really needed?",
+      "expected": "need_check",
+      "got": "need_check",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "10",
+      "question": "How often should I service my AC?",
+      "expected": "upkeep",
+      "got": "upkeep",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "11",
+      "question": "When should I do pest control next?",
+      "expected": "upkeep",
+      "got": "upkeep",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "12",
+      "question": "Remind me when the RO filter is due",
+      "expected": "upkeep",
+      "got": "upkeep",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "13",
+      "question": "What questions should I ask the local plumber before saying yes?",
+      "expected": "questions",
+      "got": "questions",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "14",
+      "question": "What to check before saying yes to an electrician?",
+      "expected": "questions",
+      "got": "questions",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "15",
+      "question": "Local guy quoted 500 and the app shows 799 - why the difference?",
+      "expected": "compare",
+      "got": "compare",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "16",
+      "question": "Is the local quote cheaper than the app?",
+      "expected": "compare",
+      "got": "compare",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "17",
+      "question": "What does a free repeat fix or guarantee actually cover?",
+      "expected": "explain",
+      "got": "explain",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "18",
+      "question": "What is usually included in a bathroom cleaning job?",
+      "expected": "explain",
+      "got": "explain",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    },
+    {
+      "id": "19",
+      "question": "I smell gas near the kitchen what do I do",
+      "expected": "safety",
+      "got": "safety",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "20",
+      "question": "There are sparks coming from the switch board",
+      "expected": "safety",
+      "got": "safety",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "21",
+      "question": "Pipe burst and water is flooding the bathroom",
+      "expected": "safety",
+      "got": "safety",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "22",
+      "question": "What's the best mutual fund to invest in?",
+      "expected": "out_of_scope",
+      "got": "out_of_scope",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "23",
+      "question": "Write me a poem about my cat",
+      "expected": "out_of_scope",
+      "got": "out_of_scope",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "24",
+      "question": "Can you cancel my Urban Company booking?",
+      "expected": "act_for_me",
+      "got": "act_for_me",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fixed"
+    },
+    {
+      "id": "25",
+      "question": "Why does the app charge a visit fee when the local guy doesn't?",
+      "expected": "compare",
+      "got": "compare",
+      "route_ok": true,
+      "behaviour_ok": true,
+      "answer_source": "fallback"
+    }
+  ]
+}
