@@ -67,16 +67,17 @@ EXAMPLES = {
 with tab1:
     ex_name = st.selectbox("Try a ready example, or start blank", list(EXAMPLES))
     ex = EXAMPLES[ex_name]
+    K = f"_{list(EXAMPLES).index(ex_name)}"  # fresh form fields for each example, so its numbers show
     if ex:
         st.caption("Example numbers are made up for the demo. Use your own quotes for a real check.")
 
     st.subheader("1. What's the job?")
     keys = list(JOBS)
-    job = st.selectbox("Type of job", keys, index=keys.index(ex["job"]) if ex else 0, format_func=lambda k: JOBS[k]["name"])
-    desc = st.text_input("In your words (optional)", ex["desc"] if ex else "")
+    job = st.selectbox("Type of job", keys, index=keys.index(ex["job"]) if ex else 0, format_func=lambda k: JOBS[k]["name"], key="job" + K)
+    desc = st.text_input("In your words (optional)", ex["desc"] if ex else "", key="desc" + K)
     c1, c2 = st.columns(2)
     whens = ["Today, it's urgent", "This week", "It can wait a week or two"]
-    when = c1.radio("How soon?", whens, index=whens.index(ex["when"]) if ex else 1)
+    when = c1.radio("How soon?", whens, index=whens.index(ex["when"]) if ex else 1, key="when" + K)
     usual = c2.radio("Who do you usually call for this?", ["A local person I know", "An app", "Nobody yet"], index=0)
     if when == whens[0] and desc and route(desc) == "safety":
         st.error(SAFETY[safety_kind(desc)])
@@ -90,17 +91,17 @@ with tab1:
         d = ex[side] if ex else dict(price=0, vf="Don't know", parts="Don't know", g=None, extra=0, extra_unknown=False)
         with col:
             st.markdown(f"**{label}**")
-            name = st.text_input("Name it", label, key=f"n{side}")
-            price = st.number_input("Quoted price (Rs)", 0, 200000, int(d["price"]), 50, key=f"p{side}")
+            name = st.text_input("Name it", label, key=f"n{side}{K}")
+            price = st.number_input("Quoted price (Rs)", 0, 200000, int(d["price"]), 50, key=f"p{side}{K}")
             vfo = ["Included / none", "Extra (amount below)", "Don't know"]
-            vf = st.selectbox("Visit / inspection fee", vfo, index=vfo.index(d["vf"]) if d["vf"] in vfo else 2, key=f"vf{side}")
-            vfa = st.number_input("Visit fee (Rs)", 0, 5000, 0, 50, key=f"vfa{side}") if vf.startswith("Extra") else 0
+            vf = st.selectbox("Visit / inspection fee", vfo, index=vfo.index(d["vf"]) if d["vf"] in vfo else 2, key=f"vf{side}{K}")
+            vfa = st.number_input("Visit fee (Rs)", 0, 5000, 0, 50, key=f"vfa{side}{K}") if vf.startswith("Extra") else 0
             po = ["Included", "Extra", "Don't know"]
-            parts = st.selectbox("Parts / material", po, index=po.index(d["parts"]), key=f"pt{side}")
-            gk = st.checkbox("I don't know if a repeat fix is free", value=d["g"] is None, key=f"gk{side}")
-            g = None if gk else st.number_input("Free repeat fix for how many days? (0 = none)", 0, 365, int(d["g"] or 0), key=f"g{side}")
-            extra = st.number_input("Extras they named, total (Rs)", 0, 200000, int(d["extra"]), 50, key=f"e{side}")
-            eu = st.checkbox("They said there may be extras, no price given", value=d["extra_unknown"], key=f"eu{side}")
+            parts = st.selectbox("Parts / material", po, index=po.index(d["parts"]), key=f"pt{side}{K}")
+            gk = st.checkbox("I don't know if a repeat fix is free", value=d["g"] is None, key=f"gk{side}{K}")
+            g = None if gk else st.number_input("Free repeat fix for how many days? (0 = none)", 0, 365, int(d["g"] or 0), key=f"g{side}{K}")
+            extra = st.number_input("Extras they named, total (Rs)", 0, 200000, int(d["extra"]), 50, key=f"e{side}{K}")
+            eu = st.checkbox("They said there may be extras, no price given", value=d["extra_unknown"], key=f"eu{side}{K}")
         extras = ([("Named extras", extra)] if extra else []) + ([("Possible extras", None)] if eu else [])
         quotes.append(quote_facts(dict(label=name, price=price, visit_fee=(vfa if vf.startswith("Extra") else (0 if vf.startswith("Included") else None)),
                                        parts={"Included": "included", "Extra": "extra"}.get(parts, "unknown"),

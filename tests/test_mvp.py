@@ -17,6 +17,7 @@ def test_known_total_adds_only_known_amounts():
 def test_unknowns_listed():
     f = q()
     assert len(f["unknowns"]) == 3  # visit fee, parts, repeat fix
+    assert any("cost" in u for u in q(parts="extra")["unknowns"])
 
 
 def test_no_price_no_quote():

@@ -31,6 +31,8 @@ def quote_facts(q: dict) -> dict:
     parts = q.get("parts", "unknown")
     if parts == "unknown":
         unknowns.append("whether parts or material are extra")
+    elif parts == "extra":
+        unknowns.append("how much parts or material will cost")
     g = q.get("guarantee_days")
     if g is None:
         unknowns.append("whether a repeat fix is free, and for how long")
