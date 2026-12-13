@@ -63,3 +63,13 @@ def test_numbers_from_users_question_are_allowed():
     from mvp.logic import numbers_in
     q = "Local guy quoted 500 and the app shows 799 - why?"
     assert run_checks("The local quote is Rs 500 and the app shows Rs 799.", numbers_in(q))["numbers_match"]
+
+
+def test_price_gap_reasons():
+    from mvp.logic import price_gap_reasons
+    a = q()
+    b = q(label="App", price=799, visit_fee=0, parts="extra", guarantee_days=30)
+    r = price_gap_reasons(a, b)
+    assert any("parts" in x for x in r) and any("30 days" in x for x in r)
+    assert price_gap_reasons(q(guarantee_days=0, visit_fee=0, parts="included"),
+                             q(label="App", guarantee_days=0, visit_fee=0, parts="included"))[0].startswith("Both")

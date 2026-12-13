@@ -194,3 +194,26 @@ def fallback_summary(cmp: dict) -> str:
     elif a and b:
         parts.append("On what you know so far, both cost the same.")
     return " ".join(parts)
+
+
+def price_gap_reasons(a: dict, b: dict) -> list:
+    """Plain reasons two quotes differ, from what the person typed (user test 1: 'stuck on price differences')."""
+    if not (a and b):
+        return []
+    out = []
+    word = {"included": "includes parts", "extra": "charges parts extra", "unknown": "hasn't said about parts"}
+    if a["parts"] != b["parts"]:
+        out.append(f"{a['label']} {word[a['parts']]}; {b['label']} {word[b['parts']]}.")
+    ga, gb = a["guarantee_days"], b["guarantee_days"]
+    if ga != gb:
+        fmt = lambda q, g: f"{q['label']}: " + ("free repeat fix not known" if g is None else ("no free repeat fix" if g == 0 else f"free repeat fix for {g} days"))
+        out.append(fmt(a, ga) + "; " + fmt(b, gb) + ".")
+    va = any("visit" in u for u in a["unknowns"]); vb = any("visit" in u for u in b["unknowns"])
+    if va != vb:
+        out.append(f"The visit fee is known for {(b if va else a)['label']} but not for {(a if va else b)['label']}.")
+    ea = any("extras" in u for u in a["unknowns"]); eb = any("extras" in u for u in b["unknowns"])
+    if ea != eb:
+        out.append(f"{(a if ea else b)['label']} mentioned possible extras with no price.")
+    if not out:
+        out.append("Both quotes cover the same things as far as you know, so the gap is the price itself.")
+    return out

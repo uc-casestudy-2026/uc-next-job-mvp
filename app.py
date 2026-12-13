@@ -12,7 +12,7 @@ import pandas as pd
 import streamlit as st
 
 from mvp.kb import JOBS, SAFETY
-from mvp.logic import (numbers_in, quote_facts, compare, all_numbers, route, detect_job, safety_kind, FIXED, upkeep_date, ics,
+from mvp.logic import (numbers_in, price_gap_reasons, quote_facts, compare, all_numbers, route, detect_job, safety_kind, FIXED, upkeep_date, ics,
                        fallback_summary)
 from mvp import llm
 
@@ -140,6 +140,8 @@ with tab1:
             st.markdown(text)
             st.caption(checks_line(checks, source))
             log("summary", source=source, checks=checks)
+            if a and b:
+                st.markdown("**Why the prices differ:**\n" + "\n".join(f"- {x}" for x in price_gap_reasons(a, b)))
             for q in (a, b):
                 if q and q["unknowns"]:
                     st.markdown(f"**Still unknown for {q['label']}:** " + "; ".join(q["unknowns"]) + ".")
